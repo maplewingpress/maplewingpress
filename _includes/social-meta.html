@@ -1,0 +1,32 @@
+{%- comment -%}
+  Link previews for Facebook, LinkedIn, Slack, iMessage and X (Open Graph + Twitter tags).
+  Every page shares one image: assets/img/share/maplewing-press-share-1200x630.jpg
+  (made by docs/share-image/make_share_image.py). A page can use its own picture by
+  setting `share_image: /path/to/1200x630.jpg` in its front matter.
+  Redirect pages point og:url at the page they forward to.
+{%- endcomment -%}
+{%- assign share_title = site.title -%}
+{%- if page.title -%}{%- assign share_title = page.title | append: ' · ' | append: site.title -%}{%- endif -%}
+{%- assign share_desc = page.description | default: site.description | strip_html | strip_newlines -%}
+{%- assign share_path = page.url | replace: 'index.html', '' -%}
+{%- if page.redirect_to -%}{%- assign share_path = page.redirect_to -%}{%- endif -%}
+{%- assign share_url = site.url | append: share_path -%}
+{%- assign share_img = page.share_image | default: '/assets/img/share/maplewing-press-share-1200x630.jpg' -%}
+{%- assign share_img_url = site.url | append: share_img -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ share_title | escape }}">
+  <meta property="og:description" content="{{ share_desc | escape }}">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="{{ share_img_url }}">
+  <meta property="og:image:secure_url" content="{{ share_img_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maplewing Press logo with the words: Large print coloring stories for older adults. maplewingpress.com">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ share_title | escape }}">
+  <meta name="twitter:description" content="{{ share_desc | escape }}">
+  <meta name="twitter:image" content="{{ share_img_url }}">
+  <meta name="twitter:image:alt" content="Maplewing Press logo with the words: Large print coloring stories for older adults. maplewingpress.com">
